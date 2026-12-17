@@ -14,6 +14,46 @@ body {
   font-family: "Times New Roman", "vdl-v7mincho", "source-han-serif-kr-subset", "source-han-serif-cn-subset", serif;
 }
 
+.navbar-container {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(133, 166, 163, 0.45);
+  background: rgba(0, 0, 0, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+}
+
+.navbar a {
+  padding: 0.25rem 0;
+  color: #ddd;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.navbar a:hover,
+.navbar a:focus-visible {
+  color: #a9cbc7;
+}
+
+.navbar a:focus-visible {
+  outline: 2px solid #85a6a3;
+  outline-offset: 4px;
+}
+
+main [id] {
+  scroll-margin-top: 6rem;
+}
+
 body {
   color: #fff;
   background: #000;
@@ -34,6 +74,9 @@ p {
   margin-block-end: 1em;
   margin-inline-start: 0px;
   margin-inline-end: 0px;
+}
+textarea{
+  resize: none;
 }
 
 section>div {
@@ -103,18 +146,27 @@ section>div {
   margin: 0 auto;
 }
 
+.gImages {
+  overflow: hidden;
+}
+
 .gImages img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 350ms ease;
+}
+
+.gImages.zoom img {
+  transform: scale(1.07);
 }
 
 .characters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
-  width: min(90%, 770px);
+  width: min(95%, 800px);
   margin: 0 auto;
 }
 
@@ -123,6 +175,189 @@ section>div {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.cImages {
+  position: relative;
+  cursor: grab;
+}
+
+.cImages:active {
+  cursor: grabbing;
+}
+
+.cImages:focus-visible {
+  outline: 2px solid #85a6a3;
+  outline-offset: 4px;
+}
+
+.character-info {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.88);
+  color: #fff;
+  line-height: 1.4;
+}
+
+.character-info p {
+  margin: 0.25rem 0 0;
+}
+
+.interactive-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2rem;
+  width: min(95%, 1000px);
+  margin: 0 auto 5rem;
+}
+
+.interactive-panel {
+  padding: 1rem 1.5rem 2rem;
+  background: rgba(16, 20, 20, 0.88);
+  border: 1px solid rgba(133, 166, 163, 0.35);
+}
+
+.interactive-content .section_title {
+  margin-top: 2rem;
+}
+
+.site-form {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 700px;
+  margin: 1rem auto 2rem;
+}
+
+.site-form input,
+.site-form select,
+.site-form textarea,
+.comment-editor textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem;
+  border: 1px solid #71817f;
+  border-radius: 2px;
+  background: #101414;
+  color: #fff;
+  font: inherit;
+}
+
+.site-form input:focus,
+.site-form select:focus,
+.site-form textarea:focus,
+.comment-editor textarea:focus {
+  outline: 2px solid #85a6a3;
+  outline-offset: 1px;
+}
+
+.site-form button,
+.review-actions button,
+.comment-editor button {
+  width: fit-content;
+  padding: 0.55rem 1rem;
+  border: 1px solid #85a6a3;
+  background: #243331;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-form button:hover,
+.review-actions button:hover,
+.comment-editor button:hover {
+  background: #3b5552;
+}
+
+.formDisclosure{
+   color: #bbb;
+   text-align: center;
+}
+
+.form-error {
+  min-height: 1.2em;
+  margin: 0;
+  color: #ff9a9a;
+}
+
+.form-feedback {
+  margin: 0.5rem 0 0;
+  color: #b7d9c0;
+}
+
+.review-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.empty-reviews {
+  color: #bbb;
+  text-align: center;
+}
+
+.review-card {
+  padding: 1rem;
+  border-left: 3px solid #85a6a3;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.review-header {
+  color: #c4d8d6;
+}
+
+.comment-body {
+  white-space: pre-wrap;
+}
+
+.review-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.comment-editor {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.comment-editor[hidden] {
+  display: none;
+}
+
+#game-accordion {
+  max-width: 800px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+#game-accordion .ui-accordion-header {
+  border: 1px solid #71817f;
+  background: #243331;
+  color: #fff;
+}
+
+#game-accordion .ui-accordion-content {
+  border: 1px solid #71817f;
+  background: #101414;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .interactive-panel {
+    padding: 0.75rem 1rem 1.5rem;
+  }
+
+  .navbar {
+    gap: 0.25rem 1rem;
+    padding: 0.6rem 0.5rem;
+    font-size: 15px;
+  }
+
+  main [id] {
+    scroll-margin-top: 7rem;
+  }
 }
 
 
@@ -653,3 +888,4 @@ body {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 7.7%, #000 92.3%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 7.7%, #000 92.3%, transparent);
 }
+

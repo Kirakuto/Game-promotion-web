@@ -4,12 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Silent Hill 2</title>
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
     <link rel="stylesheet" href="style.css">
-    <script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
 </head>
 
 <body>
+    <div class="navbar-container">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#story">Story</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#characters">Characters</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+            <a href="#more-information">More Info</a>
+        </nav>
+    </div>
+
     <main class="page-content">
         <div id="foglayer_01" class="fog" aria-hidden="true">
             <div class="image01"></div>
@@ -23,14 +37,15 @@
             <div class="image01"></div>
             <div class="image02"></div>
         </div>
-        <section>
+        <section id="home">
             <div>
                 <img class="top_logo" src="img/top_logo.png">
                 <img class="top_main" src="img/top_main.webp">
             </div>
         </section>
+
         <section>
-            <div class="story">
+            <div id="story" class="story">
                 <h2 class="story_title">Story</h2>
                 <div class="story_text">
                     Having received a letter from his deceased wife,<br>
@@ -41,7 +56,7 @@
                     Could Mary really be here?
                 </div>
             </div>
-            <div>
+            <div id="gallery">
                 <h3 class="section_title">Gallery</h3>
                 <ul class="gallery">
                     <li class="gImages"><img src="img/screenshots/ss_01.webp" alt="lake viewpoint"></li>
@@ -52,17 +67,96 @@
                 </ul>
             </div>
 
-            <div>
+            <div id="characters">
                 <h3 class="section_title">Characters</h3>
                 <ul class="characters">
-                    <li class="cImages"><img src="img/characters/person_01.png" alt="James"></li>
-                    <li class="cImages"><img src="img/characters/person_02.png" alt="Maria"></li>
-                    <li class="cImages"><img src="img/characters/person_03.png" alt="Angela"></li>
-                    <li class="cImages"><img src="img/characters/person_04.png" alt="Laura"></li>
-                    <li class="cImages"><img src="img/characters/person_05.png" alt="Eddie"></li>
-                    <li class="cImages"></li>
+                    <li class="cImages" tabindex="0" role="button" aria-expanded="false"
+                        aria-label="Show information about James"><img src="img/characters/person_01.png" alt="James">
+                    </li>
+                    <li class="cImages" tabindex="0" role="button" aria-expanded="false"
+                        aria-label="Show information about Maria"><img src="img/characters/person_02.png" alt="Maria">
+                    </li>
+                    <li class="cImages" tabindex="0" role="button" aria-expanded="false"
+                        aria-label="Show information about Angela"><img src="img/characters/person_03.png" alt="Angela">
+                    </li>
+                    <li class="cImages" tabindex="0" role="button" aria-expanded="false"
+                        aria-label="Show information about Laura"><img src="img/characters/person_04.png" alt="Laura">
+                    </li>
+                    <li class="cImages" tabindex="0" role="button" aria-expanded="false"
+                        aria-label="Show information about Eddie"><img src="img/characters/person_05.png" alt="Eddie">
+                    </li>
                 </ul>
-                
+
+            </div>
+
+        </section>
+
+        <section class="interactive-content">
+
+            <div id="reviews" class="interactive-panel">
+                <h2 class="section_title">Player Reviews</h2>
+                <form id="review-form" class="site-form" novalidate>
+                    <label for="review-name">Name</label>
+                    <input id="review-name" name="name" type="text" autocomplete="name" required>
+                    <label for="review-text">Your comment</label>
+                    <textarea id="review-text" name="comment" rows="4" required></textarea>
+                    <p class="form-error" id="review-error" role="alert"></p>
+                    <button type="submit">Add comment</button>
+                </form>
+                <div id="review-list" class="review-list" aria-live="polite">
+                    <p class="empty-reviews">There are no comments yet.</p>
+                </div>
+            </div>
+
+            <div id="contact" class="interactive-panel">
+                <h2 class="section_title">Contact</h2>
+                <p class="formDisclosure">This demo form does not send data.</p>
+                <form id="contact-form" class="site-form" novalidate>
+                    <label for="contact-name">Name</label>
+                    <input id="contact-name" name="name" type="text" autocomplete="name" required>
+                    <p class="form-error" id="contact-name-error" role="alert"></p>
+
+                    <label for="contact-email">Email address</label>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                    <p class="form-error" id="contact-email-error" role="alert"></p>
+
+                    <label for="contact-reason">Reason for contact</label>
+                    <select id="contact-reason" name="reason" required>
+                        <option value="">Select a reason</option>
+                        <option value="game-info">Game information</option>
+                        <option value="availability">Availability and platforms</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <p class="form-error" id="contact-reason-error" role="alert"></p>
+
+                    <label for="contact-message">Comments</label>
+                    <textarea id="contact-message" name="message" rows="5" required></textarea>
+                    <p class="form-error" id="contact-message-error" role="alert"></p>
+
+                    <button type="submit">Send</button>
+                    <p id="contact-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div id="more-information" class="interactive-panel">
+                <h2 class="section_title">More Information</h2>
+                <div id="game-accordion">
+                    <h3>Story</h3>
+                    <div>
+                        <p>James receives a letter from his deceased wife and returns to Silent Hill, the place where
+                            they shared so many memories.</p>
+                    </div>
+                    <h3>Characters</h3>
+                    <div>
+                        <p>Learn about James, Maria, Angela, Laura, and Eddie by clicking their images.</p>
+                    </div>
+                    <h3>System Requirements</h3>
+                    <div>
+                        <p>For PC, Windows 10 64-bit, 16 GB of RAM, a DirectX 12-compatible graphics card, and
+                            approximately 50 GB of available storage are recommended. Check your platform's official
+                            requirements before installing.</p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -99,6 +193,8 @@
             </p>
         </div>
     </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js"></script>
     <script src="script.js"></script>
 </body>
 
